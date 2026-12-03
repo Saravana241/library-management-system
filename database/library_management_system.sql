@@ -442,36 +442,3 @@ FROM users u
 LEFT JOIN book_transactions bt ON bt.user_id = u.user_id
 GROUP BY u.user_id, u.full_name
 ORDER BY total_fines DESC;
-
--- ============================================================
--- 6. EXAMPLE ISSUE / RETURN CALLS
--- ============================================================
-
--- Check sample IDs and copy availability first:
--- SELECT * FROM users;
--- SELECT * FROM book_copies;
-
--- Issue copy_id 1 to user_id 1 for 14 days:
--- CALL issue_book(1, 1, 14);
-
--- Find the new transaction ID:
--- SELECT * FROM book_transactions ORDER BY transaction_id DESC;
-
--- Return transaction_id 1 with a fine of 5.00 per overdue day:
--- CALL return_book(1, 5.00);
-
--- ============================================================
--- 7. USEFUL ADMIN CHECKS
--- ============================================================
-
--- Inspect table relationships and indexes:
--- SHOW TABLES;
--- SHOW CREATE TABLE book_transactions;
--- SHOW INDEX FROM book_transactions;
-
--- Check copy status:
--- SELECT copy_status, COUNT(*) AS copies
--- FROM book_copies
--- GROUP BY copy_status;
-
--- End of Library Management System SQL script.
